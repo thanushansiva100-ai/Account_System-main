@@ -1,0 +1,140 @@
+/* --- Modernized Topbar Styles --- */
+.topbar-container {
+  background: linear-gradient(90deg, #6366f1 0%, #f8fafc 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px 14px 24px;
+  border-bottom: 1.5px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08), 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  min-height: 64px;
+}
+
+.topbar-welcome-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  background: linear-gradient(90deg, #fff 0%, #818cf8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.1px;
+  text-shadow: 0 2px 8px rgba(99,102,241,0.08);
+}
+
+.topbar-user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  position: relative;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #818cf8 0%, #6366f1 100%);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid #e0e7ff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.10);
+}
+
+.topbar-user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.topbar-admin-image {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.13);
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.topbar-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: linear-gradient(120deg, #f8fafc 60%, #818cf8 100%);
+  border: 1.5px solid #e0e7ff;
+  border-radius: 18px;
+  box-shadow: 0 10px 32px rgba(99, 102, 241, 0.13), 0 4px 12px rgba(99, 102, 241, 0.08);
+  width: 240px;
+  z-index: 1000;
+  overflow: hidden;
+  font-size: 14px;
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+.topbar-profile-image-wrapper {
+  padding: 22px 20px 16px 20px;
+  background: linear-gradient(90deg, #818cf8 0%, #6366f1 100%);
+}
+
+.topbar-profile-image {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 3.5px solid #fff;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.13);
+}
+
+.topbar-details {
+  padding: 20px 20px 16px 20px;
+}
+
+.topbar-greeting {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 16px;
+  color: #6366f1;
+  letter-spacing: 0.5px;
+}
+
+.topbar-email {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.topbar-divider {
+  height: 1.5px;
+  background: #e0e7ff;
+  margin: 0;
+}
+
+.topbar-logout {
+  padding: 16px 20px;
+  font-weight: 600;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, #fee2e2 0%, #fca5a5 100%);
+  font-size: 15px;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.topbar-logout:hover {
+  background: linear-gradient(90deg, #fca5a5 0%, #ef4444 100%);
+  color: #fff;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

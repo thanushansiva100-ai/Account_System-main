@@ -1,0 +1,99 @@
+/* IncomeExpenseChart.css */
+.income-expense-chart-container {
+  background: linear-gradient(120deg, #f8fafc 60%, #e0e7ff 100%);
+  border-radius: 18px;
+  padding: 32px 28px 28px 28px;
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.10), 0 2px 8px rgba(0,0,0,0.06);
+  border: 1.5px solid #e0e7eb;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 340px;
+}
+
+.income-expense-chart-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.income-expense-chart-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #6366f1;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #6366f1 0%, #10b981 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.income-expense-chart-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 500;
+}
+
+.income-expense-chart-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.income-expense-chart {
+  max-width: 100%;
+  height: auto;
+}
+
+.income-expense-chart-tooltip {
+  background-color: #ffffff;
+  border: 1.5px solid #e0e7eb;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.10);
+  padding: 14px;
+}
+
+.income-expense-chart-tooltip-label {
+  color: #374151;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.income-expense-chart-income-bar {
+  filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.18));
+  transition: filter 0.22s, opacity 0.22s;
+  opacity: 0.95;
+}
+.income-expense-chart-income-bar:hover {
+  filter: drop-shadow(0 6px 18px rgba(16, 185, 129, 0.32));
+  opacity: 1;
+}
+
+.income-expense-chart-expense-bar {
+  filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.18));
+  transition: filter 0.22s, opacity 0.22s;
+  opacity: 0.95;
+}
+.income-expense-chart-expense-bar:hover {
+  filter: drop-shadow(0 6px 18px rgba(245, 158, 11, 0.32));
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .income-expense-chart-container {
+    padding: 16px 6px;
+    min-width: 0;
+  }
+
+  .income-expense-chart-title {
+    font-size: 16px;
+  }
+
+  .income-expense-chart-subtitle {
+    font-size: 12px;
+  }
+}

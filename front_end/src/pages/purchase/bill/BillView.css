@@ -1,0 +1,221 @@
+@media print {
+  .bill-view-header button {
+    display: none !important;
+  }
+  .bill-view-back-container {
+    display: none !important;
+  }
+}
+/* Container */
+.bill-view-container {
+  padding: 24px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.bill-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.bill-view-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.bill-view-header button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Print Button */
+.bill-view-print-button {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.bill-view-print-button:hover {
+  background-color: #2563eb;
+}
+
+/* Download Button */
+.bill-view-download-button {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.bill-view-download-button:hover {
+  background-color: #059669;
+}
+
+/* Sections */
+.bill-view-section {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05),
+              0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.bill-view-section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 12px;
+}
+
+.bill-view-section p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+/* Table */
+.bill-view-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.bill-view-table th,
+.bill-view-table td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.bill-view-table th {
+  background: #f1f5f9;
+  font-weight: 600;
+  color: #475569;
+}
+
+.bill-view-table td {
+  color: #334155;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #fff;
+}
+
+.status-badge.paid {
+  background-color: #10b981;
+}
+
+.status-badge.unpaid {
+  background-color: #f59e0b;
+}
+
+.status-badge.overdue {
+  background-color: #ef4444;
+}
+
+/* Totals */
+.bill-view-totals {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 16px;
+  margin-top: 16px;
+  text-align: right;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05),
+              0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.bill-view-totals p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.bill-view-totals .grand-total {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Back Button at bottom-left */
+.bill-view-back-container {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.bill-view-back-button {
+  padding: 10px 18px;
+  background-color: #64748b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.bill-view-back-button:hover {
+  background-color: #475569;
+}
+
+/* Loading */
+.bill-view-loading {
+  text-align: center;
+  font-size: 16px;
+  padding: 60px 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .bill-view-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bill-view-header button {
+    width: 100%;
+  }
+
+  .bill-view-totals {
+    text-align: left;
+  }
+}
+
+.bill-view-table th,
+.bill-view-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Grand total row styling in items table */
+.bill-view-grandtotal-row {
+  background: #f3f4f6;
+  border-top: 2px solid #e2e8f0;
+}
+
+/* Notes / Terms styling */
+.notes-terms {
+  background: #f9fafb;
+}

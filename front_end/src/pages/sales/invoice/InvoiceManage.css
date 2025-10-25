@@ -1,0 +1,585 @@
+/* ===================== */
+/* Invoice Manage Styles  */
+/* ===================== */
+
+/* Container */
+.invoice-manage-container {
+  padding: 24px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+}
+
+/* Header */
+.invoice-manage-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.invoice-manage-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.invoice-manage-subtitle {
+  font-size: 16px;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Toolbar */
+.invoice-manage-toolbar {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.invoice-manage-search-container {
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 800px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.invoice-manage-search-input {
+  flex: 2;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f8fafc;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.invoice-manage-filters-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.invoice-manage-date-input,
+.invoice-manage-select-status {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f8fafc;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  min-width: 150px;
+}
+
+.invoice-manage-select-status {
+  min-width: 140px;
+}
+
+.bill-manage-filter-button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3),
+    0 2px 4px rgba(30, 64, 175, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
+}
+
+/* Invoice Table */
+.invoice-manage-actions-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.invoice-manage-recyclebin-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: 8px;
+}
+
+
+/* Themed Modal Overlay */
+.themed-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(30, 41, 59, 0.35);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Themed Modal Box */
+
+.themed-modal {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(30, 41, 59, 0.18);
+  min-width: 260px;
+  max-width: 400px;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  animation: themed-modal-fadein 0.2s;
+}
+
+@keyframes themed-modal-fadein {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.themed-modal-header {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 18px 28px 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.themed-modal-title {
+  letter-spacing: 0.5px;
+}
+.themed-modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-left: 12px;
+  line-height: 1;
+}
+.themed-modal-body {
+  padding: 28px 28px 10px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.themed-modal-icon {
+  font-size: 2.2rem;
+  margin-top: 2px;
+}
+.themed-modal-message {
+  font-size: 1.08rem;
+  color: #334155;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.themed-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px 22px 28px;
+  background: #f8fafc;
+}
+.themed-modal-confirm {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.themed-modal-confirm:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+.themed-modal-cancel {
+  background: #f3f4f6;
+  color: #374151;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.themed-modal-cancel:hover {
+  background: #e2e8f0;
+}
+
+/* Filter Button */
+.invoice-manage-filter-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(30, 64, 175, 0.2);
+}
+
+/* Table */
+.invoice-manage-table-container {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.invoice-manage-table-header1 {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.invoice-manage-table-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0 0 4px 0;
+}
+
+.invoice-manage-table-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.invoice-manage-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoice-manage-table-header {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+}
+
+.invoice-manage-th {
+  padding: 16px 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.invoice-manage-table-row {
+  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+}
+
+.invoice-manage-td {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: middle;
+  text-align: center;
+}
+
+
+/* Recycle bin row and cell styles */
+.invoice-manage-deleted-row td {
+  padding: 12px 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action buttons container in recycle bin */
+.invoice-manage-deleted-row .invoice-manage-action-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Common button styles for all actions in recycle bin */
+
+/* Unified button style for all actions in recycle bin */
+.invoice-manage-deleted-row .invoice-manage-view-button,
+.invoice-manage-deleted-row .invoice-manage-record-button,
+.invoice-manage-deleted-row .invoice-manage-restore-button,
+.invoice-manage-deleted-row .invoice-manage-delete-button {
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+.invoice-manage-deleted-row .invoice-manage-view-button {
+  background: linear-gradient(135deg, #4a90e2 0%, #357ab8 100%);
+}
+.invoice-manage-deleted-row .invoice-manage-record-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+.invoice-manage-deleted-row .invoice-manage-restore-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+.invoice-manage-deleted-row .invoice-manage-delete-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.invoice-manage-deleted-row .invoice-manage-view-button:hover {
+  background: linear-gradient(135deg, #357ab8 0%, #1e40af 100%);
+}
+.invoice-manage-deleted-row .invoice-manage-record-button:hover,
+.invoice-manage-deleted-row .invoice-manage-restore-button:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+.invoice-manage-deleted-row .invoice-manage-delete-button:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+/* Status Badges */
+.invoice-manage-status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.invoice-manage-status-paid {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.invoice-manage-status-unpaid {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+}
+
+.invoice-manage-status-overdue {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+/* Action Buttons (Default Row) */
+.invoice-manage-action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 240px;
+}
+
+
+.invoice-manage-view-button,
+.invoice-manage-edit-button,
+.invoice-manage-delete-button,
+.invoice-manage-record-button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.invoice-manage-view-button {
+  background: linear-gradient(135deg, #4a90e2 0%, #357ab8 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(74, 144, 226, 0.2);
+}
+
+.invoice-manage-edit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.invoice-manage-delete-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.invoice-manage-record-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+/* Hover Effects */
+.invoice-manage-view-button:hover,
+.invoice-manage-edit-button:hover,
+.invoice-manage-delete-button:hover,
+.invoice-manage-record-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ===================== */
+/* Recycle Bin Row Buttons*/
+/* ===================== */
+/* ===================== */
+/* Recycle Bin Row Buttons*/
+/* ===================== */
+.invoice-manage-deleted-row .invoice-manage-action-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap; /* Ensure all buttons in a single line */
+  white-space: nowrap;
+  box-shadow: none; /* remove shadow */
+  border: none;
+}
+
+.invoice-manage-deleted-row .invoice-manage-restore-button,
+.invoice-manage-deleted-row .invoice-manage-delete-button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: none; /* remove shadow */
+  border: none; /* remove any border */
+}
+
+.invoice-manage-deleted-row .invoice-manage-restore-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.invoice-manage-deleted-row .invoice-manage-delete-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+.invoice-manage-deleted-row .invoice-manage-restore-button:hover,
+.invoice-manage-deleted-row .invoice-manage-delete-button:hover {
+  transform: translateY(-2px);
+  box-shadow: none; /* remove hover shadow */
+}
+
+
+/* Empty State */
+.invoice-manage-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.invoice-manage-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.invoice-manage-empty-icon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+.invoice-manage-empty-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+.invoice-manage-empty-subtext {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .invoice-manage-filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .invoice-manage-date-input,
+  .invoice-manage-select-input {
+    min-width: auto;
+    width: 100%;
+  }
+
+  /* Keep recycle bin buttons in one line and scroll horizontally */
+  .invoice-manage-deleted-row .invoice-manage-action-buttons {
+    overflow-x: auto;
+  }
+
+  .invoice-manage-view-button,
+  .invoice-manage-edit-button,
+  .invoice-manage-delete-button,
+  .invoice-manage-record-button,
+  .invoice-manage-restore-button {
+    min-width: 120px;
+    justify-content: center;
+  }
+}
+
+.invoice-manage-td-No{
+  display: inline-block;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #1e40af;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.invoice-manage-td-name{
+  font-weight: 600;
+  color: #1e293b;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.invoice-manage-td-amount{
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #334155;
+  vertical-align: middle;
+  font-weight: 600;
+  color: #059669;
+}
